@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashank Sharma | Full Stack Developer</title>
+    <meta name="description" content="Shashank Sharma — Full Stack Developer building web apps, Shopify stores and AI-powered tools.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient moving background -->
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-amber"></span>
+        <span class="orb orb-teal"></span>
+        <span class="orb orb-pink"></span>
+    </div>
+
+    <!-- Top progress bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">&lt;Shanky<span>/</span>&gt;</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="nav-link" data-section="about">about</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">skills</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">projects</a></li>
+                <li><a href="#resume" class="nav-link" data-section="resume">resume</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">contact</a></li>
+            </ul>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="hero-inner">
+
+            <div class="hero-visual reveal">
+                <div class="editor-chrome">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                    <span class="chrome-title">profile.jpg</span>
+                </div>
+                <div class="hero-image" id="heroImage">
+                    <img src="1.jpeg" alt="Photo of Shashank Sharma" class="slide active">
+                    <img src="2.jpeg" alt="Photo of Shashank Sharma" class="slide">
+                    <img src="3.jpeg" alt="Photo of Shashank Sharma" class="slide">
+                    <img src="4.jpeg" alt="Photo of Shashank Sharma" class="slide">
+                    <div class="avatar-fallback" id="avatarFallback">SS</div>
+                </div>
+                <div class="slide-dots" id="slideDots"></div>
+                <div class="status-chip"><span class="pulse-dot"></span>open to work</div>
+            </div>
+
+            <div class="hero-content">
+                <div class="editor-chrome">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                    <span class="chrome-title">hero.tsx</span>
+                </div>
+
+                <div class="code-panel reveal">
+                    <p class="code-comment">// available for freelance &amp; full-time roles</p>
+                    <h1 class="hero-name">Shashank Sharma</h1>
+                    <p class="hero-role"><span class="prompt">$</span> <span id="typing"></span><span class="cursor">_</span></p>
+
+                    <p class="hero-desc">
+                        I am a B.Sc. Information Technology graduate with hands-on experience in HTML, CSS, and JavaScript. I have developed responsive and user-friendly websites through academic and personal projects. I also have knowledge of AI chatbots, Large Language Models (LLMs), and Generative AI. I am passionate about web development, eager to learn new technologies. I enjoy solving real-world problems through technology and continuously improving my skills to grow as a web developer and AI enthusiast.
+
+                    </p>
+
+                    <div class="buttons">
+                        <a href="tel:8779035652" class="btn btn-primary">$ contact --me</a>
+                        <a href="Final Resume - Shashank.py.pdf" download class="btn btn-outline">$ resume --download</a>
+                    </div>
+
+                    <div class="stack-row">
+                        <span class="stack-pill">React</span>
+                        <span class="stack-pill">Node.js</span>
+                        <span class="stack-pill">MongoDB</span>
+                        <span class="stack-pill">HTML/CSS/JS</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+        <p class="eyebrow reveal">// about.js</p>
+        <h2 class="section-title reveal">About Me</h2>
+
+        <div class="about-grid reveal">
+            <p class="about-text">
+                I am a B.Sc. Information Technology graduate with a strong interest in web development and Artificial Intelligence. I have hands-on experience in front-end technologies, including HTML, CSS, and JavaScript, and have successfully developed responsive, user-friendly websites through academic and personal projects. I am passionate about creating clean, interactive, and visually appealing web applications that provide a great user experience.
+
+In addition to web development, I have knowledge of AI chatbots, Large Language Models (LLMs), Prompt Engineering, and Generative AI. I enjoy exploring AI-powered solutions and integrating modern technologies into web applications to build smarter and more efficient digital experiences. I am a quick learner who enjoys adapting to new tools and technologies and continuously improving my technical skills.
+
+I am a dedicated, self-motivated, and detail-oriented individual with strong problem-solving abilities and a willingness to take on new challenges. My goal is to begin my career in a dynamic organization where I can apply my technical knowledge, contribute to innovative projects, gain valuable industry experience, and grow as a software developer while staying updated with the latest advancements in web development and AI.
+
+            </p>
+            <ul class="about-facts">
+                <li><span>Focus</span>Full Stack Development</li>
+                <li><span>Currently</span>Open For Freelance Work | Full Time | Working</li>
+                <li><span>Interested in</span>AI &amp; LLM Applications | Web Development</li>
+                <li><span>Based in</span>India</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section section-alt">
+        <p class="eyebrow reveal">// skills.json</p>
+        <h2 class="section-title reveal">Tech Stack</h2>
+
+        <div class="skill-container reveal">
+            <span class="skill-tag"><span class="tag-bracket">&lt;</span>HTML<span class="tag-bracket">/&gt;</span></span>
+            <span class="skill-tag"><span class="tag-bracket">&lt;</span>CSS<span class="tag-bracket">/&gt;</span></span>
+            <span class="skill-tag"><span class="tag-bracket">&lt;</span>JavaScript<span class="tag-bracket">/&gt;</span></span>
+            <span class="skill-tag"><span class="tag-bracket">&lt;</span>React<span class="tag-bracket">/&gt;</span></span>
+            <span class="skill-tag"><span class="tag-bracket">&lt;</span>Node.js<span class="tag-bracket">/&gt;</span></span>
+            <span class="skill-tag"><span class="tag-bracket">&lt;</span>MongoDB<span class="tag-bracket">/&gt;</span></span>
+            <span class="skill-tag"><span class="tag-bracket">&lt;</span>GitHub<span class="tag-bracket">/&gt;</span></span>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+        <p class="eyebrow reveal">// projects/</p>
+        <h2 class="section-title reveal">Projects</h2>
+
+        <div class="projects reveal">
+
+            <div class="project-card">
+                <div class="editor-chrome">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                    <span class="chrome-title">rag-chatbot.md</span>
+                </div>
+                <div class="project-body">
+                    <h3>RAG Chatbot</h3>
+                    <p>
+                        An AI-powered Retrieval Augmented Generation chatbot built
+                        with modern LLM technologies. Answers questions from custom
+                        data sources with accurate, contextual responses in real time.
+                    </p>
+                    <div class="video-frame">
+                        <video class="project-video" controls>
+                           <source src="rag-chatbot-video.mp4" type="video/mp4">
+                       </video>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-pill">Python</span>
+                        <span class="stack-pill">LLM</span>
+                        <span class="stack-pill">RAG</span>
+                        <span class="stack-pill">Streamlit</span>
+                    </div>
+                    <a href="https://github.com/codingwshanks/vidyarishi-ai-chatbot.git" target="_blank" rel="noopener" class="btn btn-outline btn-small">$ git clone</a>
+                </div>
+            </div>
+
+            <div class="project-card project-card-pending">
+                <div class="editor-chrome">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                    <span class="chrome-title">next-project.md</span>
+                </div>
+                <div class="project-body">
+                    <h3>More Projects Coming Soon</h3>
+                    <p>
+                        Currently building more web, AI and full-stack projects.
+                    </p>
+                    <p class="pending-output"><span class="prompt">$</span> building<span class="cursor">_</span></p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Resume -->
+    <section id="resume" class="section section-alt">
+        <p class="eyebrow reveal">// resume.pdf</p>
+        <h2 class="section-title reveal">Resume</h2>
+        <p class="resume-text reveal">Want the full breakdown of my experience and education? Grab a copy below.</p>
+        <a href="Final Resume - Shashank.py.pdf" download class="btn btn-primary reveal">$ ./download-resume.sh</a>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+        <p class="eyebrow reveal">// contact.md</p>
+        <h2 class="section-title reveal">Let's Connect</h2>
+
+        <div class="contact-code reveal">
+            <p><span class="kw">export const</span> <span class="var">contact</span> = {</p>
+            <p class="contact-line"><span class="key">email</span>: <a href="mailto:mrreese150103@gmail.com" class="val">"mrreese150103@gmail.com"</a>,</p>
+            <p class="contact-line"><span class="key">github</span>: <a href="https://github.com/codingwshanks/codingwshanks" target="_blank" rel="noopener" class="val">"github.com/codingwshanks"</a>,</p>
+            <p class="contact-line"><span class="key">linkedin</span>: <a href="https://www.linkedin.com/in/shashank-sharma-b68331247" target="_blank" rel="noopener" class="val">"linkedin.com/in/shashank-sharma"</a>,</p>
+            <p class="contact-line"><span class="key">instagram</span>: <a href="https://www.instagram.com/shashankkk1501" target="_blank" rel="noopener" class="val">"@shashankkk1501"</a>,</p>
+            <p>};</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>// © 2026 Shashank Sharma. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    
+
+</body>
+</html>
