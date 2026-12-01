@@ -1,206 +1,373 @@
-// ===== Typewriter effect =====
-const roles = [
-    "Full Stack Developer",
-    "AI Chatbot Developer",
-    "Python Developer",
-    "HTML/CSS/JS"
+
+// ========================================
+// ACCESSIBILITY SETTINGS
+// ========================================
+
+const reduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+
+// ========================================
+// MOBILE NAVIGATION
+// ========================================
+
+const nav = document.querySelector("#navbar");
+const toggle = document.querySelector("#navToggle");
+const links = document.querySelector("#navLinks");
+
+function menu(open) {
+
+    links.classList.toggle("open", open);
+
+    toggle.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+}
+
+toggle.addEventListener("click", () => {
+
+    menu(!links.classList.contains("open"));
+
+});
+
+links.querySelectorAll("a").forEach(a => {
+
+    a.addEventListener("click", () => {
+
+        menu(false);
+
+    });
+
+});
+
+document.addEventListener("keydown", e => {
+
+    if (e.key === "Escape") {
+
+        menu(false);
+
+    }
+
+});
+
+
+// ========================================
+// SCROLL PROGRESS & ACTIVE NAVIGATION
+// ========================================
+
+function scrollUpdate() {
+
+    const max =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress = max > 0
+        ? Math.min(
+            100,
+            Math.max(0, window.scrollY / max * 100)
+        )
+        : 0;
+
+    document.querySelector("#scrollProgress")
+        .style.width = progress + "%";
+
+    nav.classList.toggle(
+        "scrolled",
+        window.scrollY > 20
+    );
+
+    let active = "";
+
+    document.querySelectorAll("section[id]")
+        .forEach(section => {
+
+            if (
+                section.getBoundingClientRect().top <= 150
+            ) {
+
+                active = section.id;
+
+            }
+
+        });
+
+    if (max > 0 && window.scrollY >= max - 5) {
+        active = "contact";
+    }
+
+    document.querySelectorAll(".nav-link")
+        .forEach(a => {
+
+            a.classList.toggle(
+                "active",
+                a.dataset.section === active
+            );
+
+        });
+
+}
+
+window.addEventListener(
+    "scroll",
+    scrollUpdate,
+    { passive: true }
+);
+
+window.addEventListener(
+    "resize",
+    scrollUpdate
+);
+
+scrollUpdate();
+
+
+// ========================================
+// PROFILE PHOTO SLIDESHOW
+// ========================================
+
+const wrap = document.querySelector("#heroImage");
+const dots = document.querySelector("#slideDots");
+
+const slides = [
+    ...wrap.querySelectorAll(".slide")
 ];
 
-const typingEl = document.getElementById("typing");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let current = 0;
+let timer;
 
-function typeLoop() {
-    if (!typingEl) return;
 
-    if (prefersReducedMotion) {
-        typingEl.textContent = roles[0];
-        return;
-    }
+// Show selected photo
 
-    let roleIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
+function show(index) {
 
-    function tick() {
-        const current = roles[roleIndex];
-
-        if (!deleting) {
-            charIndex++;
-            typingEl.textContent = current.slice(0, charIndex);
-            if (charIndex === current.length) {
-                deleting = true;
-                setTimeout(tick, 1400);
-                return;
-            }
-        } else {
-            charIndex--;
-            typingEl.textContent = current.slice(0, charIndex);
-            if (charIndex === 0) {
-                deleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-            }
-        }
-        setTimeout(tick, deleting ? 35 : 65);
-    }
-    tick();
-}
-typeLoop();
-
-// ===== Profile photo slideshow =====
-const heroImageWrap = document.getElementById("heroImage");
-const dotsWrap = document.getElementById("slideDots");
-const slideInterval = 4000;
-
-if (heroImageWrap) {
-    const slides = Array.from(heroImageWrap.querySelectorAll(".slide"));
-    let activeIndex = slides.findIndex(s => s.classList.contains("active"));
-    if (activeIndex === -1) activeIndex = 0;
-    let timer = null;
-
-    // Build dot indicators (only worth showing with more than one slide)
-    if (dotsWrap && slides.length > 1) {
-        slides.forEach((_, i) => {
-            const dot = document.createElement("button");
-            dot.type = "button";
-            dot.setAttribute("aria-label", `Show photo ${i + 1}`);
-            if (i === activeIndex) dot.classList.add("active");
-            dot.addEventListener("click", () => goToSlide(i, true));
-            dotsWrap.appendChild(dot);
-        });
-    }
-
-    function syncDots() {
-        if (!dotsWrap) return;
-        Array.from(dotsWrap.children).forEach((dot, i) => {
-            dot.classList.toggle("active", i === activeIndex);
-        });
-    }
-
-    function usableSlides() {
-        return slides.filter(s => !s.classList.contains("broken"));
-    }
-
-    function checkAllBroken() {
-        if (usableSlides().length === 0) {
-            heroImageWrap.classList.add("broken");
-        }
-    }
-
-    function goToSlide(index, userTriggered) {
-        const usable = usableSlides();
-        if (usable.length === 0) return;
-        // skip broken slides
-        let next = slides[index];
-        let guard = 0;
-        while (next && next.classList.contains("broken") && guard < slides.length) {
-            index = (index + 1) % slides.length;
-            next = slides[index];
-            guard++;
-        }
-        slides[activeIndex].classList.remove("active");
-        activeIndex = index;
-        slides[activeIndex].classList.add("active");
-        syncDots();
-        if (userTriggered) restartTimer();
-    }
-
-    function nextSlide() {
-        goToSlide((activeIndex + 1) % slides.length, false);
-    }
-
-    function restartTimer() {
-        if (timer) clearInterval(timer);
-        if (usableSlides().length > 1 && !prefersReducedMotion) {
-            timer = setInterval(nextSlide, slideInterval);
-        }
-    }
+    current = index;
 
     slides.forEach((slide, i) => {
-        slide.addEventListener("error", () => {
-            slide.classList.add("broken");
-            if (slide.classList.contains("active") || i === activeIndex) {
-                nextSlide();
-            }
-            checkAllBroken();
-            restartTimer();
-        });
+
+        slide.classList.toggle(
+            "active",
+            index === i
+        );
+
+        slide.setAttribute(
+            "aria-hidden",
+            String(index !== i)
+        );
+
     });
 
-    restartTimer();
+    [...dots.children].forEach((dot, i) => {
+
+        dot.classList.toggle(
+            "active",
+            index === i
+        );
+
+        dot.setAttribute(
+            "aria-pressed",
+            String(index === i)
+        );
+
+    });
+
 }
 
-// ===== Scroll progress bar =====
-const progressBar = document.getElementById("scrollProgress");
-function updateProgress() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    if (progressBar) progressBar.style.width = pct + "%";
-}
 
-// ===== Navbar background on scroll =====
-const nav = document.getElementById("navbar");
-function updateNavBg() {
-    if (window.scrollY > 40) {
-        nav.classList.add("scrolled");
-    } else {
-        nav.classList.remove("scrolled");
+// Move to next available photo
+
+function next() {
+
+    const available = slides
+
+        .map((slide, i) => {
+
+            return slide.classList.contains("broken")
+                ? -1
+                : i;
+
+        })
+
+        .filter(i => i >= 0);
+
+    if (!available.length) {
+
+        wrap.classList.add("broken");
+
+        return;
+
     }
+
+    const nextIndex =
+        (available.indexOf(current) + 1)
+        % available.length;
+
+    show(available[nextIndex]);
+
 }
 
-window.addEventListener("scroll", () => {
-    updateProgress();
-    updateNavBg();
-}, { passive: true });
-updateProgress();
-updateNavBg();
 
-// ===== Mobile nav toggle =====
-const navToggle = document.getElementById("navToggle");
-const navLinks = document.getElementById("navLinks");
-if (navToggle && navLinks) {
-    navToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("open");
-        navToggle.classList.toggle("open", isOpen);
-        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+// Start automatic slideshow
+
+function start() {
+
+    clearInterval(timer);
+
+    const availableSlides = slides.filter(slide => {
+
+        return !slide.classList.contains("broken");
+
     });
 
-    navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            navLinks.classList.remove("open");
-            navToggle.classList.remove("open");
-            navToggle.setAttribute("aria-expanded", "false");
-        });
-    });
+    if (
+        !reduced &&
+        !document.hidden &&
+        availableSlides.length > 1
+    ) {
+
+        timer = setInterval(next, 5000);
+
+    }
+
 }
 
-// ===== Scrollspy: highlight active nav link =====
-const sections = document.querySelectorAll("section[id]");
-const navLinkEls = document.querySelectorAll(".nav-link");
 
-const spyObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("id");
-            navLinkEls.forEach(link => {
-                link.classList.toggle("active", link.dataset.section === id);
+// Create slideshow indicators
+
+slides.forEach((slide, i) => {
+
+    const dot = document.createElement("button");
+
+    dot.type = "button";
+
+    dot.setAttribute(
+        "aria-label",
+        `Show photo ${i + 1}`
+    );
+
+    dots.append(dot);
+
+    dot.addEventListener("click", () => {
+
+        show(i);
+
+        clearInterval(timer);
+
+    });
+
+
+    // Handle missing images
+
+    const fail = () => {
+
+        slide.classList.add("broken");
+
+        dot.disabled = true;
+
+        dot.hidden = true;
+
+        if (i === current) {
+
+            next();
+
+        }
+
+        start();
+
+    };
+
+    slide.addEventListener("error", fail);
+
+    if (slide.complete && !slide.naturalWidth) {
+
+        fail();
+
+    }
+
+});
+
+
+// Initialize slideshow
+
+if (
+    slides[current] &&
+    !slides[current].classList.contains("broken")
+) {
+
+    show(current);
+
+} else {
+
+    next();
+
+}
+
+start();
+
+
+// Pause slideshow when hovering
+
+wrap.addEventListener("mouseenter", () => {
+
+    clearInterval(timer);
+
+});
+
+wrap.addEventListener("mouseleave", start);
+
+
+// Pause slideshow when browser tab is inactive
+
+document.addEventListener(
+    "visibilitychange",
+    start
+);
+
+
+// ========================================
+// SCROLL REVEAL ANIMATIONS
+// ========================================
+
+if (
+    !reduced &&
+    "IntersectionObserver" in window
+) {
+
+    document.documentElement.classList.add("js");
+
+    const observer = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        "visible"
+                    );
+
+                    observer.unobserve(entry.target);
+
+                }
+
             });
+
+        },
+
+        {
+            threshold: 0.08
         }
-    });
-}, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
 
-sections.forEach(sec => spyObserver.observe(sec));
+    );
 
-// ===== Scroll reveal animations =====
-const revealEls = document.querySelectorAll(".reveal");
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-            setTimeout(() => entry.target.classList.add("visible"), i * 60);
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.15 });
+    document.querySelectorAll(".reveal")
+        .forEach(element => {
 
-revealEls.forEach(el => revealObserver.observe(el));
+            observer.observe(element);
 
+        });
+
+}
